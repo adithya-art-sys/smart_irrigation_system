@@ -3,95 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#176b3a">
     <title>Smart Irrigation System</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}"/>pyth
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
 <header>
     <h1>🌱 Smart Irrigation System</h1>
     <p>Machine Learning Based Soil Moisture Prediction</p>
 </header>
 
-<div class="container">
-
-    <h2>Sensor Input Dashboard</h2>
-
-    <div class="input-grid">
-
-        <div class="input-box">
-            <label>Temperature (°C)</label>
-            <input type="number" id="temperature"
-                   placeholder="Enter temperature" step="any">
+<main class="container">
+    <section aria-labelledby="input-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">FIELD MONITORING</p>
+                <h2 id="input-title">Sensor Input Dashboard</h2>
+            </div>
+            <span class="live-indicator"><span></span> Manual input</span>
         </div>
 
-        <div class="input-box">
-            <label>Humidity (%)</label>
-            <input type="number" id="humidity"
-                   placeholder="Enter humidity" step="any">
+        <div class="input-grid">
+            <div class="input-box">
+                <label for="crop">Crop</label>
+                <select id="crop" required>
+                    {% for crop in crops %}
+                    <option value="{{ crop }}">{{ crop }}</option>
+                    {% endfor %}
+                </select>
+                <small id="crop-reference">Target moisture: 70% · Reference temperature: 28°C · Humidity: 75%</small>
+            </div>
+            <div class="input-box">
+                <label for="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" placeholder="e.g. 28" min="-10" max="60" step="any" required>
+            </div>
+            <div class="input-box">
+                <label for="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" placeholder="e.g. 65" min="0" max="100" step="any" required>
+            </div>
+            <div class="input-box">
+                <label for="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" placeholder="e.g. 12" min="0" max="500" step="any" required>
+            </div>
+            <div class="input-box">
+                <label for="previous_soil_moisture">Previous Soil Moisture (%)</label>
+                <input type="number" id="previous_soil_moisture" placeholder="e.g. 42" min="0" max="100" step="any" required>
+            </div>
         </div>
 
-        <div class="input-box">
-            <label>Rainfall (mm)</label>
-            <input type="number" id="rainfall"
-                   placeholder="Enter rainfall" step="any">
+        <button id="predict-button" type="button" onclick="predictMoisture()">
+            Predict Soil Moisture <span aria-hidden="true">→</span>
+        </button>
+        <p id="error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="results" id="results" aria-live="polite" aria-labelledby="results-title">
+        <div class="section-heading result-heading">
+            <div>
+                <p class="eyebrow">MODEL OUTPUT</p>
+                <h2 id="results-title">Prediction Results</h2>
+                <p class="result-context" id="result-context"></p>
+            </div>
+            <span class="pump-status" id="pump">PUMP: --</span>
         </div>
-
-        <div class="input-box">
-            <label>Previous Soil Moisture (%)</label>
-            <input type="number" id="previous_soil_moisture"
-                   placeholder="Enter soil moisture" step="any">
-        </div>
-
-    </div>
-
-    <button onclick="predictMoisture()">
-        Predict Soil Moisture
-    </button>
-
-    <p id="error"></p>
-
-    <div class="results" id="results">
-
-        <h2>Prediction Results</h2>
 
         <div class="result-grid">
-
-            <div class="result-card">
+            <article class="result-card primary-result">
                 <h3>Predicted Moisture</h3>
-                <p id="moisture">-- %</p>
-            </div>
-
-            <div class="result-card">
+                <p id="moisture">--%</p>
+                <small id="target">Target: --%</small>
+            </article>
+            <article class="result-card">
                 <h3>Soil Status</h3>
                 <p id="status">--</p>
-            </div>
-
-            <div class="result-card">
+            </article>
+            <article class="result-card">
                 <h3>Irrigation</h3>
                 <p id="irrigation">--</p>
-            </div>
-
-            <div class="result-card">
+            </article>
+            <article class="result-card">
                 <h3>Water Requirement</h3>
                 <p id="water">--</p>
-            </div>
-
+            </article>
         </div>
-
-    </div>
-
-</div>
+        <p class="result-note">Pump status is simulated for this prototype. No physical pump is controlled.</p>
+    </section>
+</main>
 
 <footer>
-    <p>Smart Agriculture | IoT + Machine Learning</p>
+    <p>Smart Agriculture <span>·</span> IoT + Machine Learning</p>
 </footer>
-
 <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
